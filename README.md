@@ -49,26 +49,50 @@ You are building **one company** across many milestones and projects. Each top-l
 
 ---
 
-## Current project status — 2026-11-12
+## Current project status — 2026-11-30
 
-The repository now includes a runnable **Brasaland public website and Brasa Points
-registration demo** in [uis/landingpage](./uis/landingpage/README.md).
-The rest of the template remains a foundation for subsequent milestones;
-no global workspace runner is configured.
+The repository now includes:
 
-- Responsive Spanish landing with brandbook colors, official logos, local WebP
-  photographs, locations, contact information and `Restaurant` structured data.
-- Form with an 18+ age gate, validation, country/city/location dependencies,
-  automatic phone prefixes, accessible errors and optional preferences.
-- Demo only: no data transmission, persistence, backend or email. Official
-  program terms and manual screen-reader review remain pending.
-- Local Lighthouse 12.8.2 on 2026-10-21: landing Performance **98 mobile / 100
-  desktop**; form Performance and accessibility **100 in both profiles**.
-  The demo form deliberately uses `noindex`. Scores are not production guarantees.
-- [Project memory](./memory-bank/PROJECT_MEMORY.md),
-  [implementation plan](./uis/landingpage/Plan.md),
-  [task tracking](./uis/landingpage/tasks.md) and
-  [photograph sources](./uis/landingpage/photos.md) document today's delivery.
+1. **Brasaland public website and Brasa Points registration demo** in [uis/landingpage](./uis/landingpage/README.md)
+   - Responsive Spanish landing with brandbook colors, official logos, local WebP photographs
+   - Form with 18+ age gate, validation, country/city/location dependencies
+   - Performance: 98 mobile / 100 desktop (Lighthouse 12.8.2)
+
+2. **TypeScript Utilities for Brasaland operations** in [packages/typeScriptUtilities](./packages/typeScriptUtilities/README.md)
+   - Typed models, business validation, filtering/sorting, search, financial calculations, reports, scoring/ranking
+   - 47 fixtures passing; interactive browser tool available
+
+3. **NEW: Talent Pipeline Tracker — People & Talent management system** in [uis/talentpipelinetracker](./uis/talentpipelinetracker/README.md) ✨
+   - Full-stack Next.js application for managing 100+ candidate applications
+   - Listado con filtros dinámicos, búsqueda, estado/etapa traduccidos
+   - Detalle de candidatura con 10 campos, notas internas (CRUD)
+   - Registro y edición de candidaturas
+   - 30/30 tareas completadas ✅
+   - Build exitoso, 0 TypeScript errors, 0 ESLint errors
+
+### Run the Talent Pipeline Tracker
+
+Requires Node.js and npm:
+
+```sh
+cd uis/talentpipelinetracker
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000` to access:
+- `/` — Candidate listing with filters and search
+- `/candidates/[id]` — Candidate detail with notes and status/stage updates
+
+**API Integration:** Connects to Playground 4Geeks mock API at https://playground.4geeks.com/tracker/api/v1
+
+**Documentation:**
+- [BRIEFING.md](./uis/talentpipelinetracker/BRIEFING.md) — Business requirements
+- [Context.md](./uis/talentpipelinetracker/Context.md) — Company context (Brasaland, People & Talent, Medellín)
+- [SPECS.md](./uis/talentpipelinetracker/SPECS.md) — Technical specifications
+- [PLAN.md](./uis/talentpipelinetracker/PLAN.md) — Implementation plan
+- [TASKS.md](./uis/talentpipelinetracker/TASKS.md) — Task tracking (30/30 ✅)
+- [PROYECTO_COMPLETADO.md](./uis/talentpipelinetracker/PROYECTO_COMPLETADO.md) — Completion summary
 
 ### Run the website
 
