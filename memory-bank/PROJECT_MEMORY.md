@@ -1,7 +1,24 @@
 # 📋 Memoria del Proyecto — Brasaland AI Engineering
 
 > **Documento de memoria del proyecto.** Registra visión general, stack tecnológico, estado actual e hitos.
-> _Última actualización: 2026-11-12_
+> _Última actualización: 2026-12-11_
+
+## Actualización del 2026-12-11 — Propuesta de arquitectura del backend
+
+Se añadió [`docs/ARCHITECTURE_PROPOSAL.md`](../docs/ARCHITECTURE_PROPOSAL.md)
+como documento de diseño para el backend de Brasaland. Propone un monolito
+modular FastAPI organizado por dominios, con separación interna de rutas,
+esquemas, lógica de negocio y persistencia; compara MVC, arquitectura en capas,
+hexagonal, microservicios y serverless; y documenta estructura, routers,
+endpoints, usuarios, permisos, integración con Next.js, CORS, variables de
+entorno, riesgos y decisiones pendientes.
+
+La propuesta sigue la recomendación del README y ADR-002 de evitar
+microservicios al inicio, y toma como referencia la documentación oficial de
+FastAPI para aplicaciones grandes con `APIRouter`. **Es únicamente diseño:**
+no se ha implementado el backend ni se han aprobado las decisiones pendientes
+de identidad, POS, despliegue o alcance de Brasa Points. El sitio y formulario
+actuales siguen siendo una demostración estática sin persistencia ni API.
 
 ## Actualización del 2026-11-12 — Verificación y pruebas manuales de utilidades TypeScript
 

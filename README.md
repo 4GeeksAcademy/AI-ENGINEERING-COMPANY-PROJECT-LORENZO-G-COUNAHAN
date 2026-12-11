@@ -66,6 +66,7 @@ no global workspace runner is configured.
   desktop**; form Performance and accessibility **100 in both profiles**.
   The demo form deliberately uses `noindex`. Scores are not production guarantees.
 - [Project memory](./memory-bank/PROJECT_MEMORY.md),
+- [Backend architecture proposal](./docs/ARCHITECTURE_PROPOSAL.md),
   [implementation plan](./uis/landingpage/Plan.md),
   [task tracking](./uis/landingpage/tasks.md) and
   [photograph sources](./uis/landingpage/photos.md) document today's delivery.
@@ -154,6 +155,11 @@ Read the linked `README.md` inside each folder before you start coding there.
 **Examples:** `/locations`, `/menus`, `/sales/reports`, webhook handlers, scheduled jobs
 
 → See [`services/README.md`](./services/README.md)
+
+The proposed backend structure, domain boundaries, endpoint organization,
+Next.js/FastAPI communication, security considerations, and open decisions are
+documented in [`docs/ARCHITECTURE_PROPOSAL.md`](./docs/ARCHITECTURE_PROPOSAL.md).
+This is a design proposal only: the FastAPI backend has not been implemented.
 
 ### `data/` — datasets, pipelines, and evaluation
 
