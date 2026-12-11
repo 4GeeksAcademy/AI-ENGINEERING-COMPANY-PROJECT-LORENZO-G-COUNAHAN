@@ -1,7 +1,48 @@
 # 📋 Memoria del Proyecto — Brasaland AI Engineering
 
 > **Documento de memoria del proyecto.** Registra visión general, stack tecnológico, estado actual e hitos.
-> _Última actualización: 2026-11-12_
+> _Última actualización: 2026-11-30_
+
+## Actualización del 2026-11-30 — Talent Pipeline Tracker Completado ✨
+
+Se completó la implementación del **Talent Pipeline Tracker**, un sistema web completo de Next.js para que el equipo de People & Talent de Brasaland gestione el pipeline de candidaturas.
+
+**Proyecto:** [uis/talentpipelinetracker](../uis/talentpipelinetracker/)
+
+**Funcionalidades:**
+- 📋 Listado de candidaturas con filtros dinámicos (estado, etapa) y búsqueda en tiempo real
+- 👤 Detalle de candidatura con 10 campos (nombre, email, teléfono, puesto, LinkedIn, CV, años, estado, etapa, fecha)
+- 🔄 Actualizar estado/etapa sin recarga con `PATCH /records/:id`
+- 📝 Notas internas (crear, leer, eliminar) — solo en detalle
+- ➕ Registro de nuevas candidaturas con `POST /records`
+- ✏️ Edición de candidaturas existentes con `PUT /records/:id`
+- 🌐 Traducción de dominio (estados y etapas con etiquetas en español)
+
+**Stack:**
+- Next.js 16.4.6 (App Router)
+- TypeScript (tipos en todo el código)
+- Tailwind CSS
+- ESLint
+- API REST con fetch + async/await
+
+**Métricas de Calidad:**
+- ✅ 30/30 tareas completadas (TASKS.md)
+- ✅ Build exitoso sin errores
+- ✅ 0 TypeScript errors
+- ✅ 0 ESLint errors
+- ✅ Servidor corriendo en http://localhost:3000
+
+**Documentación:**
+- `BRIEFING.md` — Requisitos de negocio
+- `Context.md` — Contexto de empresa (Brasaland, People & Talent, Medellín)
+- `SPECS.md` — Especificaciones técnicas
+- `PLAN.md` — Plan de implementación
+- `TASKS.md` — Checklist de 30 tareas (todas ✅)
+- `PROYECTO_COMPLETADO.md` — Resumen de finalización
+
+**Validación ejecutada el 2026-11-30:** Build, linting, servidor de desarrollo, verificación manual de funcionalidades (filtros, búsqueda, CRUD de notas, registro, edición) completadas exitosamente.
+
+---
 
 ## Actualización del 2026-11-12 — Verificación y pruebas manuales de utilidades TypeScript
 
@@ -163,6 +204,9 @@ Los usuarios son los distintos departamentos de **Brasaland**, cadena de restaur
 | **Plantilla de agente**     | ✅ Template            | `agents/_template/` con estructura base                                                   |
 | **Devcontainer**            | ✅ Configurado         | `.devcontainer/` presente                                                                 |
 | **memory-bank/**            | ✅ Creado              | Documento de memoria del proyecto enlazado desde la raíz                                  |
+| **uis/landingpage/**        | ✅ Completado          | Sitio público Brasaland + formulario Brasa Points (Performance 98-100, Accesibilidad 100) |
+| **packages/typeScriptUtilities/** | ✅ Completado       | Utilidades TypeScript para operaciones (47 fixtures, all passing)                         |
+| **uis/talentpipelinetracker/** | ✅ Completado       | **NEW:** Sistema completo de gestión de candidaturas (30/30 tareas, 0 errores)            |
 
 ### 🚧 Lo que está incompleto / no iniciado
 
