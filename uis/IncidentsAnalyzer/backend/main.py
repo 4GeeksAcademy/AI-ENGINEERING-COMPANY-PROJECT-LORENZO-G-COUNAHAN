@@ -1,4 +1,4 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException, Status
+from fastapi import FastAPI, UploadFile, File, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 import csv
@@ -57,14 +57,14 @@ async def analyze_incidents(file: UploadFile = File(...)):
     # Validation: File exists
     if not file:
         raise HTTPException(
-            status_code=Status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_400_BAD_REQUEST,
             detail="No file provided"
         )
     
     # Validation: File extension
     if not file.filename.lower().endswith('.csv'):
         raise HTTPException(
-            status_code=Status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
             detail="Only CSV files are supported"
         )
     
@@ -73,21 +73,21 @@ async def analyze_incidents(file: UploadFile = File(...)):
         content = await file.read()
     except Exception as e:
         raise HTTPException(
-            status_code=Status.HTTP_500_INTERNAL_SERVER_ERROR,
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Error reading file: {str(e)}"
         )
     
     # Validation: File size (≤ 10 MB)
     if len(content) > 10 * 1024 * 1024:
         raise HTTPException(
-            status_code=Status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
             detail="File too large (maximum 10 MB)"
         )
     
     # Validation: File not empty
     if len(content) == 0:
         raise HTTPException(
-            status_code=Status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_400_BAD_REQUEST,
             detail="File is empty"
         )
     
@@ -111,17 +111,17 @@ async def analyze_incidents(file: UploadFile = File(...)):
             
     except UnicodeDecodeError:
         raise HTTPException(
-            status_code=Status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_400_BAD_REQUEST,
             detail="File is not valid UTF-8 encoded CSV"
         )
     except ValueError as e:
         raise HTTPException(
-            status_code=Status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Invalid CSV format: {str(e)}"
         )
     except Exception as e:
         raise HTTPException(
-            status_code=Status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Error parsing CSV: {str(e)}"
         )
     
@@ -185,7 +185,7 @@ async def export_results():
     
     if _last_analysis is None:
         raise HTTPException(
-            status_code=Status.HTTP_404_NOT_FOUND,
+            status_code=status.HTTP_404_NOT_FOUND,
             detail="No analysis results available. Please upload and analyze a file first."
         )
     
@@ -202,7 +202,7 @@ async def export_results():
         )
     except Exception as e:
         raise HTTPException(
-            status_code=Status.HTTP_500_INTERNAL_SERVER_ERROR,
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Error generating CSV: {str(e)}"
         )
 
