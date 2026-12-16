@@ -1,2 +1,13 @@
-# Instalador de skills (npx skills) — área generada localmente
-.agents/
+node_modules/
+.DS_Store
+*.log
+dist/
+build/
+.env
+.env.local
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+uis/backoffice/node_modules/.cache/
