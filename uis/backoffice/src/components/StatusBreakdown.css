@@ -1,40 +1,47 @@
 .status-breakdown {
-  margin: 24px 0;
-  padding: 16px;
-  background-color: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background-color: var(--color-wood);
+  border: 1px solid var(--color-gold-light);
+  border-radius: 2px;
 }
 
 .status-breakdown h3 {
-  color: #333;
-  font-size: 16px;
+  font-family: var(--font-display);
+  color: var(--color-gold);
+  font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-gold-light);
+  padding-bottom: 0.5rem;
+  letter-spacing: 0.03em;
 }
 
 .status-breakdown table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 0.9rem;
 }
 
 .status-breakdown thead {
-  background-color: #f5f5f5;
+  background-color: var(--color-wood-light);
 }
 
 .status-breakdown th {
-  padding: 12px;
+  padding: 0.75rem;
   text-align: left;
   font-weight: 600;
-  color: #333;
-  border-bottom: 1px solid #d0d0d0;
+  color: var(--color-gold);
+  border-bottom: 2px solid var(--color-gold);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
 }
 
 .status-breakdown td {
-  padding: 10px 12px;
-  border-bottom: 1px solid #e8e8e8;
-  color: #333;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--color-gold-light);
+  color: var(--color-bone);
 }
 
 .status-breakdown tr:last-child td {
@@ -43,18 +50,41 @@
 
 .status-badge {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 20px;
-  color: white;
-  font-size: 12px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 2px;
+  color: var(--color-coal);
+  font-size: 0.75rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: var(--color-gold);
+  border: 1px solid var(--color-gold);
+}
+
+.status-badge.closed {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+}
+
+.status-badge.open {
+  background-color: #FFC107;
+  border-color: #FFC107;
+  color: var(--color-coal);
+}
+
+.status-badge.discarded {
+  background-color: #999;
+  border-color: #999;
+  color: var(--color-bone);
 }
 
 .align-right {
   text-align: right;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--color-gold);
 }
 
 .status-breakdown tr:hover {
-  background-color: #fafafa;
+  background-color: rgba(212, 175, 55, 0.05);
+  transition: background-color var(--transition);
 }

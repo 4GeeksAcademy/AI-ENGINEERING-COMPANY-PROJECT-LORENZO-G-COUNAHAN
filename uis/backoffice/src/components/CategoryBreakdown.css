@@ -1,40 +1,47 @@
 .category-breakdown {
-  margin: 24px 0;
-  padding: 16px;
-  background-color: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background-color: var(--color-wood);
+  border: 1px solid var(--color-gold-light);
+  border-radius: 2px;
 }
 
 .category-breakdown h3 {
-  color: #333;
-  font-size: 16px;
+  font-family: var(--font-display);
+  color: var(--color-gold);
+  font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-gold-light);
+  padding-bottom: 0.5rem;
+  letter-spacing: 0.03em;
 }
 
 .category-breakdown table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 0.9rem;
 }
 
 .category-breakdown thead {
-  background-color: #f5f5f5;
+  background-color: var(--color-wood-light);
 }
 
 .category-breakdown th {
-  padding: 12px;
+  padding: 0.75rem;
   text-align: left;
   font-weight: 600;
-  color: #333;
-  border-bottom: 1px solid #d0d0d0;
+  color: var(--color-gold);
+  border-bottom: 2px solid var(--color-gold);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
 }
 
 .category-breakdown td {
-  padding: 10px 12px;
-  border-bottom: 1px solid #e8e8e8;
-  color: #333;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--color-gold-light);
+  color: var(--color-bone);
 }
 
 .category-breakdown tr:last-child td {
@@ -43,9 +50,11 @@
 
 .align-right {
   text-align: right;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--color-gold);
 }
 
 .category-breakdown tr:hover {
-  background-color: #fafafa;
+  background-color: rgba(212, 175, 55, 0.05);
+  transition: background-color var(--transition);
 }

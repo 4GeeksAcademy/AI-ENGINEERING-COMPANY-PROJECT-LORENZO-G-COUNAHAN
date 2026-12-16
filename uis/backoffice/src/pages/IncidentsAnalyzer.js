@@ -14,10 +14,19 @@ const IncidentsAnalyzer = () => {
 
   return (
     <div className="incidents-analyzer-page">
+      {/* Header with Brasaland branding */}
       <header className="page-header">
-        <div className="header-content">
-          <h1>Análisis de Incidencias</h1>
-          <p>Carga tu fichero CSV para analizar registros de incidentes</p>
+        <div className="header-content container">
+          <div className="logo">
+            <div className="logo-text">
+              <span className="primary">BRASALAND</span>
+              <span className="secondary">DIGITAL</span>
+            </div>
+          </div>
+          <div className="header-title">
+            <h1>Análisis de Incidencias</h1>
+            <p>Carga tu fichero CSV para analizar registros operativos</p>
+          </div>
         </div>
       </header>
 
@@ -46,7 +55,10 @@ const IncidentsAnalyzer = () => {
       </main>
 
       <footer className="page-footer">
-        <p>Brasaland Digital — Analizador de Incidencias v1.0</p>
+        <div className="footer-content">
+          <div className="footer-divider"></div>
+          <p>Brasaland Digital — Analizador de Incidencias <span className="text-gold">v1.0</span></p>
+        </div>
       </footer>
     </div>
   );
