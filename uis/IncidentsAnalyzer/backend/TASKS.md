@@ -8,14 +8,14 @@
 
 ## Arquitectura y Dependencias
 
-- [ ] **T001** Crear `requirements.txt` con FastAPI, python-multipart, pytest
-- [ ] **T002** Crear carpeta `src/` con `__init__.py`
-- [ ] **T003** Crear `src/schemas.py` con stubs de Pydantic models (AnalysisResponse, ErrorResponse)
-- [ ] **T004** Crear `src/validator.py` con stub de función validate_record()
-- [ ] **T005** Crear `src/analyzer.py` con stub de función analyze_valid_records()
-- [ ] **T006** Crear `src/exporter.py` con stub de función generate_csv_string()
-- [ ] **T007** Crear `main.py` con estructura FastAPI básica (app = FastAPI())
-- [ ] **T008** Crear `tests/` con `__init__.py`
+- [x] **T001** Crear `requirements.txt` con FastAPI, python-multipart, pytest
+- [x] **T002** Crear carpeta `src/` con `__init__.py`
+- [x] **T003** Crear `src/schemas.py` con stubs de Pydantic models (AnalysisResponse, ErrorResponse)
+- [x] **T004** Crear `src/validator.py` con stub de función validate_record()
+- [x] **T005** Crear `src/analyzer.py` con stub de función analyze_valid_records()
+- [x] **T006** Crear `src/exporter.py` con stub de función generate_csv_string()
+- [x] **T007** Crear `main.py` con estructura FastAPI básica (app = FastAPI())
+- [x] **T008** Crear `tests/` con `__init__.py`
 - [ ] **T009** Verificar: `python -m pytest` funciona sin tests
 - [ ] **T010** Verificar: Proyecto inicia sin errores de imports
 
@@ -23,7 +23,7 @@
 
 ## Módulo Validator
 
-- [ ] **T011** Función `validate_record(row: dict) → tuple[bool, str]`
+- [x] **T011** Función `validate_record(row: dict) → tuple[bool, str]`
   - Validar location_id (presente y en VALID_LOCATIONS)
   - Validar category (presente y en VALID_CATEGORIES)
   - Validar description (presente, ≥5 caracteres)
@@ -31,20 +31,20 @@
   - Validar satisfaction_score si status=CLOSED (obligatorio)
   - Validar satisfaction_score en rango 1-5 (si presente)
 
-- [ ] **T012** Definir constantes de validación
+- [x] **T012** Definir constantes de validación
   - VALID_LOCATIONS (14 ubicaciones: COL-01 a COL-10, FLA-01 a FLA-04)
   - VALID_CATEGORIES (5: CUSTOMER_COMPLAINT, EQUIPMENT, SUPPLY, FOOD_QUALITY, STAFF)
   - VALID_STATUSES (3: OPEN, CLOSED, DISCARDED)
 
-- [ ] **T013** Verificar: `python -c "from src.validator import validate_record; print('OK')"`
-- [ ] **T014** Test: Registro válido retorna (True, "")
-- [ ] **T015** Test: Cada regla inválida retorna (False, error_type_string)
+- [x] **T013** Verificar: `python -c "from src.validator import validate_record; print('OK')"`
+- [x] **T014** Test: Registro válido retorna (True, "")
+- [x] **T015** Test: Cada regla inválida retorna (False, error_type_string)
 
 ---
 
 ## Módulo Analyzer
 
-- [ ] **T016** Función `analyze_valid_records(valid_records: list[dict]) → dict`
+- [x] **T016** Función `analyze_valid_records(valid_records: list[dict]) → dict`
   - Contar por categoría (5 categorías)
   - Contar por status (3 estados)
   - Calcular satisfacción: suma, promedio, distribución 1-5
@@ -52,30 +52,30 @@
 
 - [ ] **T017** Crear clase/dataclass AnalysisResult para encapsular resultados
 
-- [ ] **T018** Verificar: `python -c "from src.analyzer import analyze_valid_records; print('OK')"`
-- [ ] **T019** Test: 96 registros válidos producen exactamente: 29 CUSTOMER_COMPLAINT, 17 EQUIPMENT, 22 SUPPLY, 19 FOOD_QUALITY, 9 STAFF
-- [ ] **T020** Test: 96 registros válidos producen exactamente: 32 OPEN, 50 CLOSED, 14 DISCARDED
-- [ ] **T021** Test: 50 registros CLOSED producen satisfacción 3.46 con distribución [4, 6, 12, 19, 9]
+- [x] **T018** Verificar: `python -c "from src.analyzer import analyze_valid_records; print('OK')"`
+- [x] **T019** Test: 96 registros válidos producen exactamente: 29 CUSTOMER_COMPLAINT, 17 EQUIPMENT, 22 SUPPLY, 19 FOOD_QUALITY, 9 STAFF
+- [x] **T020** Test: 96 registros válidos producen exactamente: 32 OPEN, 50 CLOSED, 14 DISCARDED
+- [x] **T021** Test: 50 registros CLOSED producen satisfacción 3.46 con distribución [4, 6, 12, 19, 9]
 
 ---
 
 ## Módulo Exporter
 
-- [ ] **T022** Función `generate_csv_string(summary: dict, analysis: dict) → str`
+- [x] **T022** Función `generate_csv_string(summary: dict, analysis: dict) → str`
   - Generar CSV con 20+ filas
   - Columnas: metric, value, percentage
   - Incluir: resumen total, inválidos, categorías, estados, satisfacción
 
-- [ ] **T023** Verificar: `python -c "from src.exporter import generate_csv_string; print('OK')"`
-- [ ] **T024** Test: CSV generado tiene 20+ líneas
-- [ ] **T025** Test: Primeras 3 líneas incluyen encabezado y totales
+- [x] **T023** Verificar: `python -c "from src.exporter import generate_csv_string; print('OK')"`
+- [x] **T024** Test: CSV generado tiene 20+ líneas
+- [x] **T025** Test: Primeras 3 líneas incluyen encabezado y totales
 
 ---
 
 ## Módulo Schemas
 
-- [ ] **T026** Crear modelo Pydantic `AnalysisResponse` con estructura JSON completa
-- [ ] **T027** Crear modelo Pydantic `ErrorResponse` para errores (mensaje + código)
+- [x] **T026** Crear modelo Pydantic `AnalysisResponse` con estructura JSON completa
+- [x] **T027** Crear modelo Pydantic `ErrorResponse` para errores (mensaje + código)
 
 - [ ] **T028** Verificar: `python -c "from src.schemas import AnalysisResponse; print('OK')"`
 
@@ -142,32 +142,32 @@
 
 ## Testing
 
-- [ ] **T055** Crear `tests/test_validator.py`
-- [ ] **T056** Test: validate_record() con location_id válido retorna (True, "")
-- [ ] **T057** Test: validate_record() con location_id faltante retorna (False, "missing_location_id")
-- [ ] **T058** Test: validate_record() con category inválida retorna (False, "invalid_category")
-- [ ] **T059** Test: validate_record() con description < 5 chars retorna (False, "empty_description")
-- [ ] **T060** Test: validate_record() con reporter_id faltante retorna (False, "missing_reporter_id")
-- [ ] **T061** Test: validate_record() con status=CLOSED sin score retorna (False, "closed_no_score")
-- [ ] **T062** Test: validate_record() con score fuera de rango retorna (False, "score_out_of_range")
+- [x] **T055** Crear `tests/test_validator.py`
+- [x] **T056** Test: validate_record() con location_id válido retorna (True, "")
+- [x] **T057** Test: validate_record() con location_id faltante retorna (False, "missing_location_id")
+- [x] **T058** Test: validate_record() con category inválida retorna (False, "invalid_category")
+- [x] **T059** Test: validate_record() con description < 5 chars retorna (False, "empty_description")
+- [x] **T060** Test: validate_record() con reporter_id faltante retorna (False, "missing_reporter_id")
+- [x] **T061** Test: validate_record() con status=CLOSED sin score retorna (False, "closed_no_score")
+- [x] **T062** Test: validate_record() con score fuera de rango retorna (False, "score_out_of_range")
 
-- [ ] **T063** Crear `tests/test_analyzer.py`
-- [ ] **T064** Test: analyze_valid_records() con 96 registros válidos retorna 29 CUSTOMER_COMPLAINT
-- [ ] **T065** Test: analyze_valid_records() retorna 17 EQUIPMENT
-- [ ] **T066** Test: analyze_valid_records() retorna 22 SUPPLY
-- [ ] **T067** Test: analyze_valid_records() retorna 19 FOOD_QUALITY
-- [ ] **T068** Test: analyze_valid_records() retorna 9 STAFF
-- [ ] **T069** Test: analyze_valid_records() retorna 32 OPEN
-- [ ] **T070** Test: analyze_valid_records() retorna 50 CLOSED
-- [ ] **T071** Test: analyze_valid_records() retorna 14 DISCARDED
-- [ ] **T072** Test: analyze_valid_records() retorna satisfacción promedio = 3.46
-- [ ] **T073** Test: analyze_valid_records() retorna distribución [4, 6, 12, 19, 9]
+- [x] **T063** Crear `tests/test_analyzer.py`
+- [x] **T064** Test: analyze_valid_records() con 96 registros válidos retorna 29 CUSTOMER_COMPLAINT
+- [x] **T065** Test: analyze_valid_records() retorna 17 EQUIPMENT
+- [x] **T066** Test: analyze_valid_records() retorna 22 SUPPLY
+- [x] **T067** Test: analyze_valid_records() retorna 19 FOOD_QUALITY
+- [x] **T068** Test: analyze_valid_records() retorna 9 STAFF
+- [x] **T069** Test: analyze_valid_records() retorna 32 OPEN
+- [x] **T070** Test: analyze_valid_records() retorna 50 CLOSED
+- [x] **T071** Test: analyze_valid_records() retorna 14 DISCARDED
+- [x] **T072** Test: analyze_valid_records() retorna satisfacción promedio = 3.46
+- [x] **T073** Test: analyze_valid_records() retorna distribución [4, 6, 12, 19, 9]
 
-- [ ] **T074** Crear `tests/test_exporter.py`
-- [ ] **T075** Test: generate_csv_string() retorna string con ≥20 líneas
-- [ ] **T076** Test: CSV contiene encabezado "metric,value,percentage"
-- [ ] **T077** Test: CSV contiene fila "Total Records,100,"
-- [ ] **T078** Test: CSV contiene fila "Valid Records,96,"
+- [x] **T074** Crear `tests/test_exporter.py`
+- [x] **T075** Test: generate_csv_string() retorna string con ≥20 líneas
+- [x] **T076** Test: CSV contiene encabezado "metric,value,percentage"
+- [x] **T077** Test: CSV contiene fila "Total Records,100,"
+- [x] **T078** Test: CSV contiene fila "Valid Records,96,"
 
 - [ ] **T079** Crear `tests/test_endpoints.py`
 - [ ] **T080** Test: POST exitoso retorna 200 + JSON
