@@ -8,15 +8,15 @@
 
 ## Arquitectura y Dependencias
 
-- [ ] **T001** Crear proyecto React/Next.js (Next.js 13+ recomendado)
-- [ ] **T002** Instalar Tailwind CSS (tailwindcss, postcss, autoprefixer)
-- [ ] **T003** Instalar Jest + React Testing Library
-- [ ] **T004** Instalar axios o fetch para HTTP (axios recomendado)
-- [ ] **T005** Crear carpeta `components/` para componentes React
-- [ ] **T006** Crear carpeta `hooks/` para custom hooks
-- [ ] **T007** Crear carpeta `services/` para cliente API
-- [ ] **T008** Crear carpeta `tests/` para test suite
-- [ ] **T009** Crear carpeta `styles/` para Tailwind config (si necesario)
+- [x] **T001** Crear proyecto React/Next.js (Next.js 13+ recomendado)
+- [x] **T002** Instalar Tailwind CSS (tailwindcss, postcss, autoprefixer)
+- [x] **T003** Instalar Jest + React Testing Library
+- [x] **T004** Instalar axios o fetch para HTTP (axios recomendado)
+- [x] **T005** Crear carpeta `components/` para componentes React
+- [x] **T006** Crear carpeta `hooks/` para custom hooks
+- [x] **T007** Crear carpeta `services/` para cliente API
+- [x] **T008** Crear carpeta `tests/` para test suite
+- [x] **T009** Crear carpeta `styles/` para Tailwind config (si necesario)
 
 - [ ] **T010** Verificar: `npm start` o `npm run dev` inicia sin errores
 - [ ] **T011** Verificar: Proyecto compila sin warnings de dependencias
@@ -25,16 +25,16 @@
 
 ## Componente IncidentUploader
 
-- [ ] **T012** Crear `components/IncidentUploader.jsx`
-- [ ] **T013** Estado interno: `loading`, `error`, `fileName`
-- [ ] **T014** Renderizar área de drag & drop (texto: "Arrastra tu fichero CSV aquí")
-- [ ] **T015** Renderizar fallback: input file type="file" accept=".csv"
-- [ ] **T016** Funcionalidad: Detectar drop events en área drag & drop
-- [ ] **T017** Validar extensión: solo `.csv` (si otra: error "Solo se permiten ficheros CSV")
-- [ ] **T018** Validar tamaño: ≤ 10 MB (si > 10 MB: error "Fichero demasiado grande")
-- [ ] **T019** Si válido: disparar `onAnalysisStart(file)` y mostrar spinner
-- [ ] **T020** Si inválido: llamar `onAnalysisError(mensaje)`
-- [ ] **T021** Estilo Tailwind: responsive, colores claros, visual atractivo
+- [x] **T012** Crear `components/IncidentUploader.jsx`
+- [x] **T013** Estado interno: `loading`, `error`, `fileName`
+- [x] **T014** Renderizar área de drag & drop (texto: "Arrastra tu fichero CSV aquí")
+- [x] **T015** Renderizar fallback: input file type="file" accept=".csv"
+- [x] **T016** Funcionalidad: Detectar drop events en área drag & drop
+- [x] **T017** Validar extensión: solo `.csv` (si otra: error "Solo se permiten ficheros CSV")
+- [x] **T018** Validar tamaño: ≤ 10 MB (si > 10 MB: error "Fichero demasiado grande")
+- [x] **T019** Si válido: disparar `onAnalysisStart(file)` y mostrar spinner
+- [x] **T020** Si inválido: llamar `onAnalysisError(mensaje)`
+- [x] **T021** Estilo Tailwind: responsive, colores claros, visual atractivo
 
 - [ ] **T022** Test: Componente se renderiza sin errores
 - [ ] **T023** Test: Validación rechaza fichero .txt
@@ -45,16 +45,16 @@
 
 ## Componente InvalidRecordsTable
 
-- [ ] **T026** Crear `components/InvalidRecordsTable.jsx`
-- [ ] **T027** Props: `{ invalidBreakdown: { missing_location_id: 1, ... } }`
-- [ ] **T028** Renderizar tabla 2 columnas: "Tipo de Error" | "Cantidad"
-- [ ] **T029** Solo mostrar filas donde cantidad > 0
-- [ ] **T030** Traducción a español:
+- [x] **T026** Crear `components/InvalidRecordsTable.jsx`
+- [x] **T027** Props: `{ invalidBreakdown: { missing_location_id: 1, ... } }`
+- [x] **T028** Renderizar tabla 2 columnas: "Tipo de Error" | "Cantidad"
+- [x] **T029** Solo mostrar filas donde cantidad > 0
+- [x] **T030** Traducción a español:
   - missing_location_id → "ID de ubicación faltante"
   - invalid_category → "Categoría inválida"
   - empty_description → "Descripción vacía"
   - closed_no_score → "Caso cerrado sin puntuación"
-- [ ] **T031** Estilo Tailwind: bordes, padding, números alineados a derecha
+- [x] **T031** Estilo Tailwind: bordes, padding, números alineados a derecha
 
 - [ ] **T032** Test: Renderiza 4 filas (si todos > 0)
 - [ ] **T033** Test: Oculta filas con cantidad = 0
@@ -63,13 +63,13 @@
 
 ## Componente CategoryBreakdown
 
-- [ ] **T034** Crear `components/CategoryBreakdown.jsx`
-- [ ] **T035** Props: `{ categories: [ { name: 'CUSTOMER_COMPLAINT', count: 29, percentage: 30.2 }, ... ] }`
-- [ ] **T036** Renderizar tabla 3 columnas: "Categoría" | "Cantidad" | "Porcentaje"
-- [ ] **T037** Orden fijo: CUSTOMER_COMPLAINT, EQUIPMENT, SUPPLY, FOOD_QUALITY, STAFF
-- [ ] **T038** Números alineados a derecha
-- [ ] **T039** Porcentaje con 1 decimal (ej. 30.2%)
-- [ ] **T040** Estilo Tailwind: bordes, padding, legibilidad
+- [x] **T034** Crear `components/CategoryBreakdown.jsx`
+- [x] **T035** Props: `{ categories: [ { name: 'CUSTOMER_COMPLAINT', count: 29, percentage: 30.2 }, ... ] }`
+- [x] **T036** Renderizar tabla 3 columnas: "Categoría" | "Cantidad" | "Porcentaje"
+- [x] **T037** Orden fijo: CUSTOMER_COMPLAINT, EQUIPMENT, SUPPLY, FOOD_QUALITY, STAFF
+- [x] **T038** Números alineados a derecha
+- [x] **T039** Porcentaje con 1 decimal (ej. 30.2%)
+- [x] **T040** Estilo Tailwind: bordes, padding, legibilidad
 
 - [ ] **T041** Test: Renderiza exactamente 5 filas
 - [ ] **T042** Test: Suma de porcentajes ≈ 100%
@@ -78,13 +78,13 @@
 
 ## Componente StatusBreakdown
 
-- [ ] **T043** Crear `components/StatusBreakdown.jsx`
-- [ ] **T044** Props: `{ statuses: [ { name: 'OPEN', count: 32, percentage: 33.3 }, ... ] }`
-- [ ] **T045** Renderizar tabla 3 columnas: "Estado" | "Cantidad" | "Porcentaje"
-- [ ] **T046** Orden: OPEN, CLOSED, DISCARDED
-- [ ] **T047** Números alineados a derecha
-- [ ] **T048** Porcentaje con 1 decimal
-- [ ] **T049** Estilo Tailwind: coherente con CategoryBreakdown
+- [x] **T043** Crear `components/StatusBreakdown.jsx`
+- [x] **T044** Props: `{ statuses: [ { name: 'OPEN', count: 32, percentage: 33.3 }, ... ] }`
+- [x] **T045** Renderizar tabla 3 columnas: "Estado" | "Cantidad" | "Porcentaje"
+- [x] **T046** Orden: OPEN, CLOSED, DISCARDED
+- [x] **T047** Números alineados a derecha
+- [x] **T048** Porcentaje con 1 decimal
+- [x] **T049** Estilo Tailwind: coherente con CategoryBreakdown
 
 - [ ] **T050** Test: Renderiza exactamente 3 filas
 
@@ -92,19 +92,19 @@
 
 ## Componente SatisfactionIndex
 
-- [ ] **T051** Crear `components/SatisfactionIndex.jsx`
-- [ ] **T052** Props: `{ satisfaction: { total_closed: 50, scored_cases: 50, average_score: 3.46, distribution: { "1": 4, ... } } }`
-- [ ] **T053** Renderizar texto: "Casos con puntuación: 50 de 50"
-- [ ] **T054** Renderizar texto: "Puntuación promedio: 3.46 / 5.00"
-- [ ] **T055** Renderizar tabla 3 columnas: "Puntuación" | "Descripción" | "Cantidad"
-- [ ] **T056** 5 filas con labels:
+- [x] **T051** Crear `components/SatisfactionIndex.jsx`
+- [x] **T052** Props: `{ satisfaction: { total_closed: 50, scored_cases: 50, average_score: 3.46, distribution: { "1": 4, ... } } }`
+- [x] **T053** Renderizar texto: "Casos con puntuación: 50 de 50"
+- [x] **T054** Renderizar texto: "Puntuación promedio: 3.46 / 5.00"
+- [x] **T055** Renderizar tabla 3 columnas: "Puntuación" | "Descripción" | "Cantidad"
+- [x] **T056** 5 filas con labels:
   - 1 | Muy insatisfecho | 4
   - 2 | Insatisfecho | 6
   - 3 | Neutral | 12
   - 4 | Satisfecho | 19
   - 5 | Muy satisfecho | 9
-- [ ] **T057** Números alineados a derecha
-- [ ] **T058** Estilo Tailwind: coherente
+- [x] **T057** Números alineados a derecha
+- [x] **T058** Estilo Tailwind: coherente
 
 - [ ] **T059** Test: Renderiza texto de promedio
 - [ ] **T060** Test: Renderiza tabla con 5 filas
@@ -113,13 +113,13 @@
 
 ## Componente ErrorMessage
 
-- [ ] **T061** Crear `components/ErrorMessage.jsx`
-- [ ] **T062** Props: `{ message: string, type: 'error' | 'warning' }`
-- [ ] **T063** Si type='error': color rojo (bg-red-100, text-red-700)
-- [ ] **T064** Si type='warning': color naranja (bg-yellow-100, text-yellow-700)
-- [ ] **T065** Incluir botón X para descartar mensaje
-- [ ] **T066** Callback: `onDismiss()` al hacer click en X
-- [ ] **T067** Estilo Tailwind: visible, alerta clara
+- [x] **T061** Crear `components/ErrorMessage.jsx`
+- [x] **T062** Props: `{ message: string, type: 'error' | 'warning' }`
+- [x] **T063** Si type='error': color rojo (bg-red-100, text-red-700)
+- [x] **T064** Si type='warning': color naranja (bg-yellow-100, text-yellow-700)
+- [x] **T065** Incluir botón X para descartar mensaje
+- [x] **T066** Callback: `onDismiss()` al hacer click en X
+- [x] **T067** Estilo Tailwind: visible, alerta clara
 
 - [ ] **T068** Test: Renderiza mensaje de error en rojo
 - [ ] **T069** Test: Botón X dispara onDismiss
@@ -128,16 +128,16 @@
 
 ## Componente AnalysisResults
 
-- [ ] **T070** Crear `components/AnalysisResults.jsx`
-- [ ] **T071** Props: `{ data: AnalysisResponse, onNewAnalysis, onDownload }`
-- [ ] **T072** Renderizar sección de resumen general (total, válidos, inválidos)
-- [ ] **T073** Si `data.summary.invalid_records > 0`: renderizar InvalidRecordsTable
-- [ ] **T074** Renderizar CategoryBreakdown con datos de `data.metrics.by_category`
-- [ ] **T075** Renderizar StatusBreakdown con datos de `data.metrics.by_status`
-- [ ] **T076** Si `data.metrics.by_status.CLOSED > 0`: renderizar SatisfactionIndex
-- [ ] **T077** Botón "Nuevo Análisis": dispara `onNewAnalysis()`
-- [ ] **T078** Botón "Descargar Resultados (CSV)": dispara `onDownload()`
-- [ ] **T079** Estilo Tailwind: layout limpio, separadores entre secciones
+- [x] **T070** Crear `components/AnalysisResults.jsx`
+- [x] **T071** Props: `{ data: AnalysisResponse, onNewAnalysis, onDownload }`
+- [x] **T072** Renderizar sección de resumen general (total, válidos, inválidos)
+- [x] **T073** Si `data.summary.invalid_records > 0`: renderizar InvalidRecordsTable
+- [x] **T074** Renderizar CategoryBreakdown con datos de `data.metrics.by_category`
+- [x] **T075** Renderizar StatusBreakdown con datos de `data.metrics.by_status`
+- [x] **T076** Si `data.metrics.by_status.CLOSED > 0`: renderizar SatisfactionIndex
+- [x] **T077** Botón "Nuevo Análisis": dispara `onNewAnalysis()`
+- [x] **T078** Botón "Descargar Resultados (CSV)": dispara `onDownload()`
+- [x] **T079** Estilo Tailwind: layout limpio, separadores entre secciones
 
 - [ ] **T080** Test: Renderiza resumen general
 - [ ] **T081** Test: Renderiza tabla de categorías
@@ -150,17 +150,17 @@
 
 ## Cliente API
 
-- [ ] **T086** Crear `services/api.js`
-- [ ] **T087** Función `uploadAndAnalyze(file: File): Promise<AnalysisResponse>`
+- [x] **T086** Crear `services/api.js`
+- [x] **T087** Función `uploadAndAnalyze(file: File): Promise<AnalysisResponse>`
   - POST a `/api/incidents/analyze`
   - multipart/form-data con campo `file`
   - Retornar JSON de respuesta
 
-- [ ] **T088** Función `downloadResults(): Promise<Blob>`
+- [x] **T088** Función `downloadResults(): Promise<Blob>`
   - GET a `/api/incidents/results/export`
   - Retornar blob para descargar
 
-- [ ] **T089** Manejo de errores:
+- [x] **T089** Manejo de errores:
   - HTTP 400: "Fichero inválido (formato, tamaño)"
   - HTTP 413: "Fichero demasiado grande (máximo 10 MB)"
   - HTTP 415: "Solo se permiten ficheros CSV"
@@ -174,10 +174,10 @@
 
 ## Custom Hook useIncidentAnalyzer
 
-- [ ] **T093** Crear `hooks/useIncidentAnalyzer.js`
-- [ ] **T094** Función `useIncidentAnalyzer()`
-- [ ] **T095** Estado: `data` (resultado análisis), `loading` (bool), `error` (string)
-- [ ] **T096** Función `handleUpload(file: File)`
+- [x] **T093** Crear `hooks/useIncidentAnalyzer.js`
+- [x] **T094** Función `useIncidentAnalyzer()`
+- [x] **T095** Estado: `data` (resultado análisis), `loading` (bool), `error` (string)
+- [x] **T096** Función `handleUpload(file: File)`
   - Validar extensión: solo `.csv`
   - Validar tamaño: ≤ 10 MB
   - Setear loading = true
@@ -185,15 +185,15 @@
   - Setear data = respuesta
   - Capturar errores en error state
 
-- [ ] **T097** Función `handleDownload()`
+- [x] **T097** Función `handleDownload()`
   - Llamar `downloadResults()`
   - Disparar descarga del navegador (URL.createObjectURL, <a> click)
   - Capturar errores en error state
 
-- [ ] **T098** Función `reset()`
+- [x] **T098** Función `reset()`
   - Limpiar data, error, loading
 
-- [ ] **T099** Retornar objeto: `{ data, loading, error, handleUpload, handleDownload, reset }`
+- [x] **T099** Retornar objeto: `{ data, loading, error, handleUpload, handleDownload, reset }`
 
 - [ ] **T100** Test: Hook valida extensión .csv
 - [ ] **T101** Test: Hook valida tamaño fichero
@@ -204,20 +204,20 @@
 
 ## Página incidents-analyzer
 
-- [ ] **T104** Crear `pages/backoffice/incidents-analyzer.jsx` (o ruta según framework)
-- [ ] **T105** Importar `useIncidentAnalyzer` hook
-- [ ] **T106** Renderizar h1: "Análisis de Incidencias"
-- [ ] **T107** Estado condicional:
+- [x] **T104** Crear `pages/backoffice/incidents-analyzer.jsx` (o ruta según framework)
+- [x] **T105** Importar `useIncidentAnalyzer` hook
+- [x] **T106** Renderizar h1: "Análisis de Incidencias"
+- [x] **T107** Estado condicional:
   - Si no hay `data`: renderizar `<IncidentUploader>`
   - Si hay `data`: renderizar `<AnalysisResults>`
 
-- [ ] **T108** Integración: pasar callbacks correctos a componentes
+- [x] **T108** Integración: pasar callbacks correctos a componentes
   - IncidentUploader: `onAnalysisStart={handleUpload}`
   - AnalysisResults: `onNewAnalysis={reset}`, `onDownload={handleDownload}`
 
-- [ ] **T109** Mostrar `<ErrorMessage>` si `error` no es nulo
-- [ ] **T110** Mostrar advertencia si `data.summary.invalid_records > 0`
-- [ ] **T111** Estilo: container centrado, padding, Tailwind
+- [x] **T109** Mostrar `<ErrorMessage>` si `error` no es nulo
+- [x] **T110** Mostrar advertencia si `data.summary.invalid_records > 0`
+- [x] **T111** Estilo: container centrado, padding, Tailwind
 
 - [ ] **T112** Test: Página navega a `/backoffice/incidents-analyzer`
 - [ ] **T113** Test: Renderiza IncidentUploader inicialmente
@@ -284,26 +284,26 @@
 
 ## Estilo y Tailwind CSS
 
-- [ ] **T149** Aplicar clases Tailwind a todos los componentes
-- [ ] **T150** Colores: azul para acciones (blue-600), rojo para errores (red-700), naranja para warnings (yellow-600)
-- [ ] **T151** Typography: h1 (text-3xl), h2 (text-2xl), body (text-base), small (text-sm)
-- [ ] **T152** Spacing: margen/padding consistente (múltiplos de 4px)
-- [ ] **T153** Tablas: bordes gris (border-gray-300), padding 12px, alineación derecha para números
+- [x] **T149** Aplicar clases Tailwind a todos los componentes
+- [x] **T150** Colores: azul para acciones (blue-600), rojo para errores (red-700), naranja para warnings (yellow-600)
+- [x] **T151** Typography: h1 (text-3xl), h2 (text-2xl), body (text-base), small (text-sm)
+- [x] **T152** Spacing: margen/padding consistente (múltiplos de 4px)
+- [x] **T153** Tablas: bordes gris (border-gray-300), padding 12px, alineación derecha para números
 
 ---
 
 ## Responsividad
 
-- [ ] **T154** Mobile (320–640px):
+- [x] **T154** Mobile (320–640px):
   - IncidentUploader: apilado verticalmente
   - Tablas: scrollables horizontalmente
   - Buttons: ancho completo
 
-- [ ] **T155** Tablet (641–1024px):
+- [x] **T155** Tablet (641–1024px):
   - Layout optimizado para 2 columnas si aplica
   - Tablas: con breakpoint
 
-- [ ] **T156** Desktop (1025px+):
+- [x] **T156** Desktop (1025px+):
   - Layout normal, contenido centrado
   - Tablas: ancho completo
 
@@ -315,12 +315,12 @@
 
 ## Accesibilidad
 
-- [ ] **T160** Buttons: `aria-label` descriptivos ("Cargar fichero", "Descargar", etc.)
-- [ ] **T161** Tablas: encabezados `<th>` con `scope="col"`, semántica HTML correcta
-- [ ] **T162** Input file: label `<label>` asociado con `htmlFor`
-- [ ] **T163** Indicadores de carga: `role="status"`, `aria-busy` si aplica
-- [ ] **T164** Contraste: mínimo WCAG AA (4.5:1 para texto pequeño)
-- [ ] **T165** Foco: anillo azul `ring-blue-500` en botones interactivos
+- [x] **T160** Buttons: `aria-label` descriptivos ("Cargar fichero", "Descargar", etc.)
+- [x] **T161** Tablas: encabezados `<th>` con `scope="col"`, semántica HTML correcta
+- [x] **T162** Input file: label `<label>` asociado con `htmlFor`
+- [x] **T163** Indicadores de carga: `role="status"`, `aria-busy` si aplica
+- [x] **T164** Contraste: mínimo WCAG AA (4.5:1 para texto pequeño)
+- [x] **T165** Foco: anillo azul `ring-blue-500` en botones interactivos
 
 - [ ] **T166** Lighthouse Accessibility ≥ 85
 - [ ] **T167** Test manual: Navegación con teclado (Tab, Enter)
@@ -329,9 +329,9 @@
 
 ## Localización
 
-- [ ] **T168** Todos los textos en español (menús, botones, etiquetas, errores)
-- [ ] **T169** Validar caracteres especiales: tildas, ñ, acentos
-- [ ] **T170** Formato de números: usar `.` para decimales (3.46), no comas
+- [x] **T168** Todos los textos en español (menús, botones, etiquetas, errores)
+- [x] **T169** Validar caracteres especiales: tildas, ñ, acentos
+- [x] **T170** Formato de números: usar `.` para decimales (3.46), no comas
 
 ---
 
