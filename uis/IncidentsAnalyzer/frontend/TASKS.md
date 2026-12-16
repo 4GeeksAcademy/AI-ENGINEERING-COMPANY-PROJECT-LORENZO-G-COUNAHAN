@@ -6,9 +6,7 @@
 
 ---
 
-## Hito 1: Arquitectura Base (Día 1-2)
-
-### H1 — Crear proyecto React, carpetas y dependencias
+## Arquitectura y Dependencias
 
 - [ ] **T001** Crear proyecto React/Next.js (Next.js 13+ recomendado)
 - [ ] **T002** Instalar Tailwind CSS (tailwindcss, postcss, autoprefixer)
@@ -20,15 +18,12 @@
 - [ ] **T008** Crear carpeta `tests/` para test suite
 - [ ] **T009** Crear carpeta `styles/` para Tailwind config (si necesario)
 
-**Validación de Hito 1:**
 - [ ] **T010** Verificar: `npm start` o `npm run dev` inicia sin errores
 - [ ] **T011** Verificar: Proyecto compila sin warnings de dependencias
 
 ---
 
-## Hito 2: Componentes Visuales (Día 2-3)
-
-### H2.1 — Componente IncidentUploader
+## Componente IncidentUploader
 
 - [ ] **T012** Crear `components/IncidentUploader.jsx`
 - [ ] **T013** Estado interno: `loading`, `error`, `fileName`
@@ -41,30 +36,32 @@
 - [ ] **T020** Si inválido: llamar `onAnalysisError(mensaje)`
 - [ ] **T021** Estilo Tailwind: responsive, colores claros, visual atractivo
 
-**Validación de T012–T021:**
 - [ ] **T022** Test: Componente se renderiza sin errores
 - [ ] **T023** Test: Validación rechaza fichero .txt
 - [ ] **T024** Test: Validación rechaza fichero > 10 MB
 - [ ] **T025** Test: Muestra spinner durante carga
 
-### H2.2 — Componente InvalidRecordsTable
+---
+
+## Componente InvalidRecordsTable
 
 - [ ] **T026** Crear `components/InvalidRecordsTable.jsx`
 - [ ] **T027** Props: `{ invalidBreakdown: { missing_location_id: 1, ... } }`
 - [ ] **T028** Renderizar tabla 2 columnas: "Tipo de Error" | "Cantidad"
 - [ ] **T029** Solo mostrar filas donde cantidad > 0
-- [ ] **T030** Traducción a español: 
+- [ ] **T030** Traducción a español:
   - missing_location_id → "ID de ubicación faltante"
   - invalid_category → "Categoría inválida"
   - empty_description → "Descripción vacía"
   - closed_no_score → "Caso cerrado sin puntuación"
 - [ ] **T031** Estilo Tailwind: bordes, padding, números alineados a derecha
 
-**Validación de T026–T031:**
 - [ ] **T032** Test: Renderiza 4 filas (si todos > 0)
 - [ ] **T033** Test: Oculta filas con cantidad = 0
 
-### H2.3 — Componente CategoryBreakdown
+---
+
+## Componente CategoryBreakdown
 
 - [ ] **T034** Crear `components/CategoryBreakdown.jsx`
 - [ ] **T035** Props: `{ categories: [ { name: 'CUSTOMER_COMPLAINT', count: 29, percentage: 30.2 }, ... ] }`
@@ -74,11 +71,12 @@
 - [ ] **T039** Porcentaje con 1 decimal (ej. 30.2%)
 - [ ] **T040** Estilo Tailwind: bordes, padding, legibilidad
 
-**Validación de T034–T040:**
 - [ ] **T041** Test: Renderiza exactamente 5 filas
 - [ ] **T042** Test: Suma de porcentajes ≈ 100%
 
-### H2.4 — Componente StatusBreakdown
+---
+
+## Componente StatusBreakdown
 
 - [ ] **T043** Crear `components/StatusBreakdown.jsx`
 - [ ] **T044** Props: `{ statuses: [ { name: 'OPEN', count: 32, percentage: 33.3 }, ... ] }`
@@ -88,10 +86,11 @@
 - [ ] **T048** Porcentaje con 1 decimal
 - [ ] **T049** Estilo Tailwind: coherente con CategoryBreakdown
 
-**Validación de T043–T049:**
 - [ ] **T050** Test: Renderiza exactamente 3 filas
 
-### H2.5 — Componente SatisfactionIndex
+---
+
+## Componente SatisfactionIndex
 
 - [ ] **T051** Crear `components/SatisfactionIndex.jsx`
 - [ ] **T052** Props: `{ satisfaction: { total_closed: 50, scored_cases: 50, average_score: 3.46, distribution: { "1": 4, ... } } }`
@@ -107,11 +106,12 @@
 - [ ] **T057** Números alineados a derecha
 - [ ] **T058** Estilo Tailwind: coherente
 
-**Validación de T051–T058:**
 - [ ] **T059** Test: Renderiza texto de promedio
 - [ ] **T060** Test: Renderiza tabla con 5 filas
 
-### H2.6 — Componente ErrorMessage
+---
+
+## Componente ErrorMessage
 
 - [ ] **T061** Crear `components/ErrorMessage.jsx`
 - [ ] **T062** Props: `{ message: string, type: 'error' | 'warning' }`
@@ -121,11 +121,12 @@
 - [ ] **T066** Callback: `onDismiss()` al hacer click en X
 - [ ] **T067** Estilo Tailwind: visible, alerta clara
 
-**Validación de T061–T067:**
 - [ ] **T068** Test: Renderiza mensaje de error en rojo
 - [ ] **T069** Test: Botón X dispara onDismiss
 
-### H2.7 — Componente AnalysisResults
+---
+
+## Componente AnalysisResults
 
 - [ ] **T070** Crear `components/AnalysisResults.jsx`
 - [ ] **T071** Props: `{ data: AnalysisResponse, onNewAnalysis, onDownload }`
@@ -138,7 +139,6 @@
 - [ ] **T078** Botón "Descargar Resultados (CSV)": dispara `onDownload()`
 - [ ] **T079** Estilo Tailwind: layout limpio, separadores entre secciones
 
-**Validación de T070–T079:**
 - [ ] **T080** Test: Renderiza resumen general
 - [ ] **T081** Test: Renderiza tabla de categorías
 - [ ] **T082** Test: Renderiza tabla de estados
@@ -148,9 +148,7 @@
 
 ---
 
-## Hito 3: Lógica de Integración HTTP (Día 3-4)
-
-### H3.1 — Cliente API (services/api.js)
+## Cliente API
 
 - [ ] **T086** Crear `services/api.js`
 - [ ] **T087** Función `uploadAndAnalyze(file: File): Promise<AnalysisResponse>`
@@ -168,12 +166,13 @@
   - HTTP 415: "Solo se permiten ficheros CSV"
   - HTTP 500: "Error en el servidor"
 
-**Validación de T086–T089:**
 - [ ] **T090** Test: uploadAndAnalyze envía POST correcto
 - [ ] **T091** Test: downloadResults envía GET correcto
 - [ ] **T092** Test: Manejo de errores HTTP devuelve mensajes descriptivos
 
-### H3.2 — Custom Hook (hooks/useIncidentAnalyzer.js)
+---
+
+## Custom Hook useIncidentAnalyzer
 
 - [ ] **T093** Crear `hooks/useIncidentAnalyzer.js`
 - [ ] **T094** Función `useIncidentAnalyzer()`
@@ -196,7 +195,6 @@
 
 - [ ] **T099** Retornar objeto: `{ data, loading, error, handleUpload, handleDownload, reset }`
 
-**Validación de T093–T099:**
 - [ ] **T100** Test: Hook valida extensión .csv
 - [ ] **T101** Test: Hook valida tamaño fichero
 - [ ] **T102** Test: Hook llamauploadAndAnalyze si válido
@@ -204,9 +202,7 @@
 
 ---
 
-## Hito 4: Página Principal (Día 4-5)
-
-### H4.1 — Página incidents-analyzer
+## Página incidents-analyzer
 
 - [ ] **T104** Crear `pages/backoffice/incidents-analyzer.jsx` (o ruta según framework)
 - [ ] **T105** Importar `useIncidentAnalyzer` hook
@@ -223,13 +219,14 @@
 - [ ] **T110** Mostrar advertencia si `data.summary.invalid_records > 0`
 - [ ] **T111** Estilo: container centrado, padding, Tailwind
 
-**Validación de H4.1:**
 - [ ] **T112** Test: Página navega a `/backoffice/incidents-analyzer`
 - [ ] **T113** Test: Renderiza IncidentUploader inicialmente
 - [ ] **T114** Test: Tras análisis exitoso, renderiza AnalysisResults
 - [ ] **T115** Test: Botón "Nuevo Análisis" vuelve a IncidentUploader
 
-### H4.2 — Integración en navegación
+---
+
+## Integración en Navegación
 
 - [ ] **T116** Añadir enlace en menú principal del backoffice
 - [ ] **T117** Ruta: `/backoffice/incidents-analyzer`
@@ -237,9 +234,7 @@
 
 ---
 
-## Hito 5: Testing (Día 5-6)
-
-### H5.1 — Test suite de componentes
+## Tests — Componentes
 
 - [ ] **T119** Crear `tests/IncidentUploader.test.jsx`
   - T120: Componente se renderiza
@@ -256,7 +251,9 @@
   - T130: Renderiza índice de satisfacción si CLOSED > 0
   - T131: Botón "Nuevo Análisis" llama callback
 
-### H5.2 — Test suite de servicios
+---
+
+## Tests — Servicios
 
 - [ ] **T132** Crear `tests/api.test.js`
   - T133: uploadAndAnalyze envía POST a /api/incidents/analyze
@@ -269,7 +266,9 @@
   - T139: Hook llamauploadAndAnalyze si válido
   - T140: Hook setea error si validación falla
 
-### H5.3 — Test suite de página
+---
+
+## Tests — Página
 
 - [ ] **T141** Crear `tests/incidents-analyzer.test.jsx`
   - T142: Página renderiza IncidentUploader inicialmente
@@ -278,15 +277,12 @@
   - T145: Botón "Descargar" llamadownloadResults
   - T146: Muestra advertencia si invalid_records > 0
 
-**Validación de Hito 5:**
 - [ ] **T147** Verificar: `npm test` → 15+ tests PASSED
 - [ ] **T148** Verificar: Coverage ≥ 70%
 
 ---
 
-## Hito 6: Estilo y Responsividad (Día 6-7)
-
-### H6.1 — Tailwind CSS
+## Estilo y Tailwind CSS
 
 - [ ] **T149** Aplicar clases Tailwind a todos los componentes
 - [ ] **T150** Colores: azul para acciones (blue-600), rojo para errores (red-700), naranja para warnings (yellow-600)
@@ -294,9 +290,11 @@
 - [ ] **T152** Spacing: margen/padding consistente (múltiplos de 4px)
 - [ ] **T153** Tablas: bordes gris (border-gray-300), padding 12px, alineación derecha para números
 
-### H6.2 — Responsividad
+---
 
-- [ ] **T154** Mobile (320–640px): 
+## Responsividad
+
+- [ ] **T154** Mobile (320–640px):
   - IncidentUploader: apilado verticalmente
   - Tablas: scrollables horizontalmente
   - Buttons: ancho completo
@@ -309,12 +307,13 @@
   - Layout normal, contenido centrado
   - Tablas: ancho completo
 
-**Validación de H6.2:**
 - [ ] **T157** Test responsive: Chrome DevTools mobile emulation
 - [ ] **T158** Test responsive: Tablet emulation
 - [ ] **T159** Test responsive: Desktop
 
-### H6.3 — Accesibilidad
+---
+
+## Accesibilidad
 
 - [ ] **T160** Buttons: `aria-label` descriptivos ("Cargar fichero", "Descargar", etc.)
 - [ ] **T161** Tablas: encabezados `<th>` con `scope="col"`, semántica HTML correcta
@@ -323,11 +322,12 @@
 - [ ] **T164** Contraste: mínimo WCAG AA (4.5:1 para texto pequeño)
 - [ ] **T165** Foco: anillo azul `ring-blue-500` en botones interactivos
 
-**Validación de H6.3:**
 - [ ] **T166** Lighthouse Accessibility ≥ 85
 - [ ] **T167** Test manual: Navegación con teclado (Tab, Enter)
 
-### H6.4 — Localización
+---
+
+## Localización
 
 - [ ] **T168** Todos los textos en español (menús, botones, etiquetas, errores)
 - [ ] **T169** Validar caracteres especiales: tildas, ñ, acentos
@@ -335,9 +335,7 @@
 
 ---
 
-## Hito 7: Validación Final (Día 7)
-
-### H7.1 — Validar exactitud de datos
+## Validación Final
 
 - [ ] **T171** Cargar incidents-brasaland.csv contra frontend
 - [ ] **T172** Verificar: 96 válidos, 4 inválidos mostrados correctamente
@@ -345,41 +343,26 @@
 - [ ] **T174** Verificar: 32 OPEN, 50 CLOSED, 14 DISCARDED
 - [ ] **T175** Verificar: satisfacción 3.46, distribución [4, 6, 12, 19, 9]
 
-### H7.2 — Validar integración end-to-end
-
 - [ ] **T176** Backend funciona (endpoints disponibles)
 - [ ] **T177** Frontend comunica con backend sin CORS issues
 - [ ] **T178** Descarga de CSV funciona correctamente
 - [ ] **T179** Flujo completo: upload → análisis → resultados → download
 
-### H7.3 — Documentación mínima
-
 - [ ] **T180** Comentarios en hooks críticos (useIncidentAnalyzer)
 - [ ] **T181** Docstrings en componentes principales
-
-### H7.4 — Build final
 
 - [ ] **T182** Ejecutar: `npm run build` → sin errores
 - [ ] **T183** Build termina en < 2 minutos
 - [ ] **T184** Build output es < 500 KB (gzip)
 
-**Validación de Hito 7:**
 - [ ] **T185** Todos los tests pasan: `npm test` → PASSED
 - [ ] **T186** Datos mostrados coinciden exactamente con Context.md
 - [ ] **T187** Interfaz es intuitiva y responsiva
 
 ---
 
-## Resumen de Tareas
+## Resumen
 
-**Total de tareas:** 187  
-**Por Hito:**
-- Hito 1: 11 tareas
-- Hito 2: 75 tareas
-- Hito 3: 18 tareas
-- Hito 4: 15 tareas
-- Hito 5: 32 tareas
-- Hito 6: 22 tareas
-- Hito 7: 14 tareas
+**Total de tareas:** 187
 
-**Estado inicial:** Todas [ ] (pendientes)
+**Estado:** [ ] Pendiente | [x] En progreso | [ ] Completado
