@@ -16,8 +16,8 @@
 - [x] **T006** Crear `src/exporter.py` con stub de función generate_csv_string()
 - [x] **T007** Crear `main.py` con estructura FastAPI básica (app = FastAPI())
 - [x] **T008** Crear `tests/` con `__init__.py`
-- [ ] **T009** Verificar: `python -m pytest` funciona sin tests
-- [ ] **T010** Verificar: Proyecto inicia sin errores de imports
+- [x] **T009** Verificar: `python -m pytest` funciona sin tests
+- [x] **T010** Verificar: Proyecto inicia sin errores de imports
 
 ---
 
@@ -77,34 +77,34 @@
 - [x] **T026** Crear modelo Pydantic `AnalysisResponse` con estructura JSON completa
 - [x] **T027** Crear modelo Pydantic `ErrorResponse` para errores (mensaje + código)
 
-- [ ] **T028** Verificar: `python -c "from src.schemas import AnalysisResponse; print('OK')"`
+- [x] **T028** Verificar: `python -c "from src.schemas import AnalysisResponse; print('OK')"`
 
 ---
 
 ## Endpoint POST /api/incidents/analyze
 
-- [ ] **T029** Crear ruta `POST /api/incidents/analyze` en main.py
-- [ ] **T030** Parámetro: `file: UploadFile`
-- [ ] **T031** Validación: Archivo existe (no None)
-- [ ] **T032** Validación: Tamaño ≤ 10 MB (si > 10 MB: retornar 413)
-- [ ] **T033** Validación: Es CSV (mimetype o extensión; si no: retornar 415)
-- [ ] **T034** Validación: No está vacío (si vacío: retornar 400)
-- [ ] **T035** Validación: Tiene encabezado con 9 campos exactos (si no: retornar 400)
+- [x] **T029** Crear ruta `POST /api/incidents/analyze` en main.py
+- [x] **T030** Parámetro: `file: UploadFile`
+- [x] **T031** Validación: Archivo existe (no None)
+- [x] **T032** Validación: Tamaño ≤ 10 MB (si > 10 MB: retornar 413)
+- [x] **T033** Validación: Es CSV (mimetype o extensión; si no: retornar 415)
+- [x] **T034** Validación: No está vacío (si vacío: retornar 400)
+- [x] **T035** Validación: Tiene encabezado con 9 campos exactos (si no: retornar 400)
 
-- [ ] **T036** Lógica de procesamiento:
+- [x] **T036** Lógica de procesamiento:
   - Leer CSV con módulo `csv` nativo
   - Para cada fila: llamar `validate_record()`
   - Separar válidos de inválidos
   - Contar inválidos por tipo de error
   - Llamar `analyze_valid_records()` con válidos
 
-- [ ] **T037** Almacenar resultado en caché de sesión (variable global o dict)
+- [x] **T037** Almacenar resultado en caché de sesión (variable global o dict)
 
-- [ ] **T038** Response (HTTP 200):
+- [x] **T038** Response (HTTP 200):
   - Retornar JSON con estructura exacta de SPECS.md
   - Incluir: status, timestamp, file_name, summary, invalid_breakdown, metrics
 
-- [ ] **T039** Error Responses:
+- [x] **T039** Error Responses:
   - 400: Archivo vacío, formato incorrecto, sin encabezado, inválido
   - 413: Tamaño > 10 MB
   - 415: No es CSV
@@ -121,15 +121,15 @@
 
 ## Endpoint GET /api/incidents/results/export
 
-- [ ] **T046** Crear ruta `GET /api/incidents/results/export` en main.py
-- [ ] **T047** Validación: Existe análisis en caché (si no: retornar 404)
-- [ ] **T048** Lógica: Llamar `generate_csv_string()` con resultado en caché
-- [ ] **T049** Response (HTTP 200):
+- [x] **T046** Crear ruta `GET /api/incidents/results/export` en main.py
+- [x] **T047** Validación: Existe análisis en caché (si no: retornar 404)
+- [x] **T048** Lógica: Llamar `generate_csv_string()` con resultado en caché
+- [x] **T049** Response (HTTP 200):
   - Content-Type: `text/csv`
   - Content-Disposition: `attachment; filename="incidents_analysis_results.csv"`
   - Body: String CSV con 20+ líneas
 
-- [ ] **T050** Error Responses:
+- [x] **T050** Error Responses:
   - 404: No hay análisis en caché
   - 500: Error en generación CSV
 
@@ -169,7 +169,7 @@
 - [x] **T077** Test: CSV contiene fila "Total Records,100,"
 - [x] **T078** Test: CSV contiene fila "Valid Records,96,"
 
-- [ ] **T079** Crear `tests/test_endpoints.py`
+- [x] **T079** Crear `tests/test_endpoints.py`
 - [ ] **T080** Test: POST exitoso retorna 200 + JSON
 - [ ] **T081** Test: POST con archivo > 10 MB retorna 413
 - [ ] **T082** Test: POST con archivo vacío retorna 400
@@ -187,9 +187,9 @@
 - [ ] **T088** Comparar JSON de respuesta con valores esperados en Context.md líneas 134–157
 - [ ] **T089** Verificar que todos los números coinciden exactamente
 
-- [ ] **T090** Verificar que validator.py es idéntico o derivado del script Fase 1
-- [ ] **T091** Verificar que analyzer.py es idéntico o derivado del script Fase 1
-- [ ] **T092** Confirmar: sin duplicación de lógica entre script y API
+- [x] **T090** Verificar que validator.py es idéntico o derivado del script Fase 1
+- [x] **T091** Verificar que analyzer.py es idéntico o derivado del script Fase 1
+- [x] **T092** Confirmar: sin duplicación de lógica entre script y API
 
 - [ ] **T093** Añadir docstrings a funciones críticas (validate_record, analyze_valid_records, generate_csv_string)
 - [ ] **T094** Añadir comentarios inline en lógica compleja
