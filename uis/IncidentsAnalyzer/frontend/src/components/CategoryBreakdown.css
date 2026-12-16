@@ -1,0 +1,51 @@
+.category-breakdown {
+  margin: 24px 0;
+  padding: 16px;
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.category-breakdown h3 {
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.category-breakdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.category-breakdown thead {
+  background-color: #f5f5f5;
+}
+
+.category-breakdown th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 1px solid #d0d0d0;
+}
+
+.category-breakdown td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e8e8e8;
+  color: #333;
+}
+
+.category-breakdown tr:last-child td {
+  border-bottom: none;
+}
+
+.align-right {
+  text-align: right;
+  font-weight: 500;
+}
+
+.category-breakdown tr:hover {
+  background-color: #fafafa;
+}
