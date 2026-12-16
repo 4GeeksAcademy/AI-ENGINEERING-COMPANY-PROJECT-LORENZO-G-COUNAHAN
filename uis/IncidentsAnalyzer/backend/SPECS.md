@@ -180,7 +180,8 @@ Content-Disposition: attachment; filename="incidents_analysis_results.csv"
 ### Técnicas
 - **Lenguaje:** Python 3.10+
 - **Framework:** FastAPI o Flask
-- **Dependencias:** `pandas` (opcional), `python-multipart`
+- **Lectura CSV:** Nativa (módulo `csv`, sin pandas)
+- **Dependencias:** `python-multipart`
 - **Sesión:** En memoria (no persistente entre reinicios)
 - **Almacenamiento:** Ninguno (salvo caché de sesión)
 
@@ -331,6 +332,7 @@ Usuario (Frontend)
 
 ## 11. Notas de Implementación
 
+- **Lectura nativa obligatoria**: Usar módulo `csv` de Python estándar (sin pandas)
 - **Reutilización obligatoria**: Importar `validator.py` y `analyzer.py` del script de Fase 1
 - **Sin persistencia**: Los resultados se pierden al reiniciar la aplicación
 - **Determinismo**: Mismo CSV debe producir siempre el mismo resultado

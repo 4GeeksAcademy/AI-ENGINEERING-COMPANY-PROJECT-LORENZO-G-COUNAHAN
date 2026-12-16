@@ -37,7 +37,7 @@ Los datos reales siempre tienen problemas. Para este proyecto, un registro se co
 ### Fase 1 — Script de análisis (`analyze.py`)
 
 - [ ] Crea el script principal (`analyze.py`) que acepte como argumento la ruta al fichero CSV: `python analyze.py incidents-brasaland.csv`.
-- [ ] El script debe cargar y leer el fichero (con lectura nativa o pandas, a tu elección).
+- [ ] El script debe cargar y leer el fichero (con lectura nativa: módulo `csv` de Python).
 - [ ] Detecta y contabiliza los registros inválidos. Detalla cuántos hay y por qué tipo de problema (campo faltante, valor fuera de rango, etc.).
 - [ ] Calcula las siguientes métricas sobre los **registros válidos**:
   - [ ] Cantidad total de elementos procesados (válidos e inválidos por separado).
